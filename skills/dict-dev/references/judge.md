@@ -57,7 +57,7 @@ Film each at 10 to 20 pictures a second, close up, from the side where possible:
 - **Measure it as well** if you can read the scene: world position and height of both feet, frame by frame. Foot down: almost no movement. Foot up: faster than the body, in walking direction. If film and measurement disagree, look again. Sliding is a stop as soon as you notice it at normal size while playing, or when the loaded foot covers more than a quarter of the way the body goes.
 - **Walking in each direction, start, stop, quick turn.** Does the hero face where they go? Lean, push off and settle, or slide and snap?
 - **Each action:** wind-up, contact, follow-through. Does the tool touch what it changes, at the moment it changes? Do hands hold things?
-- **Weight and life:** arms against legs, hips and head moving, breathing when still, hair, cloth or gear trailing.
+- **Weight and life:** arms against legs, hips and head moving, breathing when still, hair, cloth or gear trailing. Limbs that swing evenly like a pendulum were posed by code: name the movement, it needs a real clip (`references/animation.md`).
 - **Solid things are solid.** Follow the hero through every door, past every corner, up every stair, and watch hands, clothes and carried things. Nobody walks through a closed door or a painted glow, vanishes in view, or cuts into a wall or into their own body.
 - **Everyone else:** animals, enemies, water, plants, doors, coins.
 

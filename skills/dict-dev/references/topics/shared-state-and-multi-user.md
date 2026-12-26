@@ -22,6 +22,8 @@
 - Make every message safe to receive twice, late and out of order.
 - Design the social side with the same care: invitations, roles, handover, what happens to shared work when someone leaves.
 - Define behaviour at 50, 150 and 400 ms delay and at 5 percent packet loss.
+- Judge every hit by what the player saw when they acted, and measure how far the host's picture is from theirs. Test as a guest, because the host never feels the delay.
+- The countdown starts when everybody has loaded. If the host leaves, somebody takes over, and a dropped player can come back.
 
 ## Same problem in other fields
 

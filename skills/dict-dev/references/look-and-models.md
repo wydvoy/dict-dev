@@ -1,4 +1,4 @@
-# The look, the models and how they move
+# The look and the models
 
 A cheap look has three causes: no decision about style, bodies stacked from balls and tubes, and detail added before light. This guide prevents them in that order.
 
@@ -12,11 +12,26 @@ Show the owner the moving pictures and ask which one. Keep the sources, because 
 
 **Work on it in this order,** and don't go on while the current part looks cheap: the hero alone, the landmark, the ground, then sky, water and light, then the whole picture. Eight rounds of looking, naming the biggest gap and repairing it are normal. Two are not enough.
 
-## 2. Model it yourself
+## 2. From a drawing to the model
 
-Make the hero and everything seen often yourself, in the style. Free models give a skeleton, animations, a stand-in or something far in the background. A free hero makes the game look like every other game that uses it.
+Make the hero and everything seen often for this game, in its style. Free models give a skeleton, movement, a stand-in or something far in the background.
 
-**Tool:** Blender by script, without a window: `pip install bpy` (needs the Python version it names), or an installed Blender with `--background --python`. Model, unwrap, bake and export glTF there. Look at every model **in the game's own renderer,** from four sides.
+**Draw first, choose, then build.** A drawing costs cents and minutes, a model costs hours. For the hero, the important things and every place:
+
+1. Look at how shipped games of this kind solve it, then draw several clearly different versions. The owner picks, also by mixing: "the mask of 2, the hood of 6". Make one combined drawing of the mix, and a sheet with front, side and back. For a place add a plan from above, its separate pieces and the player's view.
+   Without an image service, make the versions as quick models in the game's own renderer and let the owner pick from those.
+2. **The picked drawing is the target.** Settle conflicts with play on paper: if wings would cover the view, change the drawing and show it before anything is modeled.
+3. **Take the way that fits the shape:**
+   | Shape | Way |
+   |---|---|
+   | Hard and exact: tools, vehicles, buildings, furniture | Trace the drawing and model by script in Blender |
+   | Living and soft: people, animals, dragons, cloth | If the owner has a service and agrees to the cost, an image-to-3D model (such as Meshy or Tripo) from the drawing, compared on one drawing first. Otherwise sculpt in Blender |
+   Each thing gets its own base shape. Variants of one standard body all look like that body.
+4. **A generated model is raw material.** Finish it in Blender: add missing parts, separate the fingers, cut 300,000 triangles down to 45,000 to 80,000, unwrap, bake the fine detail into maps, fit the skeleton.
+5. **Take one all the way through** (shape, paint, skeleton, movement, in the game, beside the drawing) before you start the others.
+6. **Compare side by side** from the same angle, in the game's light. Measure the shared outline: under 80 percent goes back. Above that somebody who didn't build it checks proportions, main parts, face, colours and materials. Show the owner drawing and result together, and name every difference that stays.
+
+**Tool:** Blender by script, without a window: `pip install bpy` (needs the Python version it names), or an installed Blender with `--background --python`. Look at every model **in the game's own renderer,** from four sides.
 
 ### Characters
 
@@ -25,8 +40,13 @@ Make the hero and everything seen often yourself, in the style. Free models give
 3. Proportions with a decision behind them, for example 3.3 heads tall with large hands and boots. Neck, shoulders, wrists, fingers and ankles exist.
 4. The face has planes: brow, eye sockets, cheeks, nose, mouth. A soft brow and larger eyes look kind. Thin sharp brows look angry.
 5. Clothes are things, not paint: thickness at every open edge, folds where they are pulled, collar, hem, pockets, seams, wear at the elbows.
-6. Put the mesh on a skeleton with fingers. Free ones with good clips exist (Quaternius, KayKit, CC0). Move its joints to your proportions and check the skin in the widest poses.
+6. Put the mesh on a full skeleton with fingers, also for animals and creatures, because every movement is animated on it. Free ones with good clips exist (Quaternius, KayKit, CC0). Move its joints to your proportions and check the skin in the widest poses.
 7. At play size the face is a few pixels. Shape, colour against the ground and movement carry the hero there. Test at that size too.
+
+- **What you see is shape first, paint second.** Seams, folds, laces and knit exist in the shape or in a normal map baked from it. The paint adds colour and wear.
+- **Check what arrives in the game:** the texture at its full size, each material with its own maps, colours under the game's light, which often makes skin and blue too pink. Correct them there, not in the drawing program.
+- **Five separate fingers,** slightly spread and nearly straight. Count them, because generated hands often have four or six.
+- Things fitted to an old head or hand (glasses, goggles, gloves) are fitted again to the new one.
 
 ### Buildings, props and nature
 
@@ -41,18 +61,19 @@ Make the hero and everything seen often yourself, in the style. Free models give
 
 **Budget:** make a lighter version of each model for phones and distance from the start. Count the triangles of the whole picture, including shadows.
 
-## 3. Movement
+**Characters are drawn many times,** so they get distance versions from the start: about 50,000, 20,000, 11,000 and 6,000 triangles on a computer, made by a script that can run again.
 
-Sliding or reversed feet are seen at once by people and missed by tests.
+**Variants, skins and rewards.** A variant changes the outline, not only the paint. Decide how much each rarity may do: common ones a good surface, rare ones their own shape, the rarest movement and effects of their own. First let the owner accept one base model, then draw ideas on that finished model, and build only what they pick. An idea taken from a reference is turned into this game's own.
 
-1. **Plan the foot first.** While it is down it stays still in the world, so against the body it goes back exactly as fast as the body goes forward. While it is up it swings forward, eased. The heel lands, the toes leave last. Solve the legs from the feet.
-2. **Steps follow the ground covered,** not the time. With a finished clip, playback speed is ground speed divided by the clip's own speed. Between 0.8 and 1.3 it looks natural, outside that change the clip.
-3. Hips and chest turn against each other, arms come a little late, the head stays calm. Coat, hair and carried things follow on damped springs, and legs push the coat.
-4. **Turning is drawn, not only calculated.** Controls and collision react at once, the drawn body follows: the head looks first, the body leans into the curve, clothes swing after. `assets/turn.js` shows it.
-5. Every action has a wind-up, a contact and a follow-through. The hand touches the thing at the moment it changes. A carried thing hangs from the hand.
-6. Standing still is a movement too: breath, a look around, wind in the clothes.
+## 3. Hands and what they hold
 
-**Check it** with `node scripts/feel-check.cjs <folder> walk` in a browser game, by the same measurement elsewhere, and always with a film strip from the side.
+- **Give each object its grip:** where the palm lies, which way it points, where the second hand and the trigger finger go. Forearm, wrist and object are in one line.
+- **Each grip is a pose made on the skeleton.** From there the fingers close until they touch, measured on each character's own hand. A socket on the wrist is not a grip.
+- **Every state has its own hold:** carried, aimed, aimed up and down, used, running, hanging by one hand, rolling. When aiming, the object comes up to the eye and the head leans in.
+- **Large ornaments fold away while aiming,** so that head and view stay free.
+- **Proof:** one sheet with every hold of every object from several sides, close up, with the widest and the smallest hands. Make it again after each change to skeleton, hands or object.
+
+How characters move: `references/animation.md`. Every movement is a clip, animated on the full skeleton or started from a recording, never a pose made by code.
 
 ## 4. Light and the whole picture
 

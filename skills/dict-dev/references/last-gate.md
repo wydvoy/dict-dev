@@ -13,6 +13,11 @@ No second level, no menu, no shop, no save until all of these are passed.
 - [ ] **Looking around.** If the world is bigger than the picture, the player can turn the view with mouse, right thumb and right stick, and the camera helps by itself when they don't.
 - [ ] **Weight.** Film take-off, a small landing and a big one side by side. The big one must look and feel different: deeper bend, a stop or a roll, sound, dust.
 - [ ] **Planted feet,** measured at slow and at top speed.
+- [ ] **Every movement is a clip.** A list of all movements with the source of each: animated on the skeleton, or recorded and adjusted. None is made by code, the short and rare ones included.
+- [ ] **Changes between movements.** Film start, stop, turn, jump, land and each action into each other. No snap, no neutral pose in between, no sliding foot.
+- [ ] **Hands.** The sheet of all holds, close up.
+- [ ] **Beside the target.** Hero and landmark next to the picked drawing or scene, same angle, in the game's light.
+- [ ] **Tries and successes** of the main action, counted.
 - [ ] **The skill in the main action.** Play it badly, evenly and well. Speed, score and what is on screen must differ clearly. If holding one button gets nearly as far as playing well, the main action isn't finished. The best state is hard to reach and easy to lose.
 - [ ] **More than one good way.** At almost every moment the player sees at least two ways or choices that feel different: safe or fast, high or low, now or later. A marked line that everybody follows is a corridor, however well it is made.
 - [ ] **The wish is there at once.** What the owner was excited about (speed, height, chaos, calm) can be felt within the first ten seconds of play, not after a slow start.
@@ -26,6 +31,13 @@ No second level, no menu, no shop, no save until all of these are passed.
 - [ ] **What covers what.** At 1280x720, 640x360, 390x844 and 844x390, during the busiest minute: nothing lies over the hero, the goal marker, the next step or a button, and no marker hides under a thumb. Messages queue up instead of piling up.
 - [ ] **Nothing large flies through the camera.** Pursuers, props and walls between camera and hero turn see-through or keep away.
 - [ ] **Stuck places.** Let a scripted player with random detours run for ten minutes and log every second in which it wants to move and doesn't. Look at each place.
+- [ ] **Everything is attached.** Each rope, cable, bridge and sign has something at every end, paths lie only on ground one can stand on, and every wall and roof is solid and visible from the outside.
+- [ ] **What the hero carries or opens** leaves most of the view free, the player's own trail included. Near the camera, held things fade together with the body.
+- [ ] **Start and return points** stand clear of every solid thing and out of sight of danger.
+- [ ] **Wedged counts as stuck,** also in the air between two beams with no ground below. The hero is back in play after about a second, and nobody who isn't stuck gets sent back.
+- [ ] **The very first start.** Run the packaged game once as on a new computer, with empty caches. Look at every item and variant there, and count the longest frame: each effect appears for the first time without a stall.
+- [ ] **Texts fit the mode.** Introduction, hints and result board speak about what this mode is about.
+- [ ] **The version number** is in the menu, the file name and the download page. In an online game a mismatch says who needs the newer one.
 - [ ] **Hints leave.** Each one goes when the thing was done once, and after a while also when it wasn't.
 - [ ] **Danger is real.** Play every level carelessly and count close calls. If you win easily, or the threat keeps its distance as a mark on a bar, it is decoration. It has to come into the picture, change what you do next, and be escaped by skill.
 - [ ] **The start of every level, again, after the last merge.** In the finished build, with real key presses and an unchanged clock. Log speed, position and every outside force ten times a second: no leap, no value that keeps climbing, no hero outside the world. A fast test with its own steps can run past this, and the usual cause is a force that is added in every step and only cleared by an event that comes later.

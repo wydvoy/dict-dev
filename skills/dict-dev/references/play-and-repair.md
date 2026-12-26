@@ -23,6 +23,7 @@ The engine guide says how. If the running product can't be reached at all, say s
 5. **It watches the movement** in strips of consecutive frames (`node scripts/film.mjs --help`), because a still picture never shows a reversed walk, and tries every way of controlling it, also inside a frame of another page.
 6. **It compares belief with reality** over a whole run: log the state the game shows or stores (speed, damage, held item, money, who is alive) beside what really changed in the world. A meter that says 120 while the hero stands still is a fault that no single check finds. Every disagreement is a fault, and a test that never showed the fault can't prove its repair.
 7. **It judges the look:** is anything a plain box, cut off, unreadable, floating, clipping or hidden behind something else? Would someone share this picture?
+   **Prove a change by replaying the real thing.** Collect the moments in which it failed (falls, missed grabs, places to get stuck) from logs or recordings, replay them many times before and after, and count. What has no measurable effect comes out again, so the game doesn't fill up with rules that do nothing.
 8. **The builder** gets the list of named failures and repairs the ones other rules depend on first. Then the player repeats, and earlier rules are checked again.
 
 **Start like a stranger, four times:** a first visit, a return with a save from an older version, a restart, and a reload in the middle. Do the obvious wrong things: click the far goal first, click the background, press keys at random, wait 20 seconds. Write down what is on the screen after 0, 5, 10, 20 and 30 seconds. Builders never see these faults, because they know the way.
@@ -49,6 +50,7 @@ Pass on what earlier rounds found, so nobody repairs the same thing twice. Runs 
 
 - What is new, in three sentences, with a screenshot.
 - Exactly what to press to try it, in under two minutes.
+- After a round of many changes, list first what changed in balance, feel, looks and controls, and mark each one that nobody has seen working. The owner compares the list with their play.
 - One or two questions only a person can answer, about feel or taste.
 - Before a longer play session, check that the finished package really writes a log, in an online game on every player's device. Afterwards count attempts against successes for each action: a key pressed again and again without effect is a fault, even if nobody complains.
 

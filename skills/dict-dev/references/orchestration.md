@@ -7,14 +7,16 @@ The evidence behind it: agents that play and repair over many rounds beat one lo
 ## The order
 
 1. **The target look.** Two or three moving pictures of the same moment in clearly different styles, one agent each, made in the real engine with its own models. `references/look-and-models.md` says how. The owner picks one. If nobody can answer, take the one with the best hero and the clearest play view, and note it. Its style sheet binds everybody from now on.
-2. **One finished minute.** One builder makes one place, one hero, the main action and every way of controlling it, on computer and phone, at the quality of the finished game. No menu, no shop, no second level. Not "a prototype we'll polish later".
+2. **One finished minute.** One builder makes one place, one hero, the main action and every way of controlling it, on computer and phone, at the quality of the finished game. No menu, no shop, no second level. Not "a prototype we'll polish later". Hero, movement and hands come from the start with real clips, animated on a full skeleton or started from recordings, and real grips (`references/animation.md`), because they are the slowest to change later. Code never makes a pose.
 3. **The gate.** Go through gate 1 in `references/last-gate.md` with proof. Then a fresh judge plays it with `references/judge.md`. While a stop is open, or controls, movement or hero are below 7, nothing else is built. More of a weak thing is a bigger weak thing.
-4. **Lanes.** Only now split the work, as described below.
-5. **One game again.** One owner goes through the whole picture and the whole sound: scale, colour, light, timing, loudness. Nobody else changes them meanwhile.
-6. **Waves** until the target is met.
-7. **Clean up** without changing anything visible: dead code, speed, size. Compare pictures before and after.
-8. **Gate 2** in `references/last-gate.md`, on the finished build.
-9. **The owner plays it.** What they say about feel and taste counts more than any score. Offer them to send a screen recording instead of a list: read numbers and stalls from it by script, look at the whole film, then trace the big faults to the code. Check their saved settings before you judge sound, speed or sizes from it.
+4. **Make it great while it is still small.** Passing the gate means "good enough to work on", not "good". Keep to this one level of 60 to 120 seconds, with a start, a peak and an end, and run waves on it alone until a fresh judge would start it again without being asked and prefers it to the best comparable game you can show them. All the time that would have gone into more levels goes here: into the hero, the main action, the one surprise, the picture and the sound.
+5. **The owner plays that one level.** Do this before anything is added, however good it seems to you. Send it with one question: "Would you play this again, and what bothers you most?" Their answer changes the level first. If nobody can answer, deliver the one great level and say that the rest waits for them. Five middling levels get a shrug, one great one gets a wish list.
+6. **Lanes.** Only now split the work, as described below.
+7. **One game again.** One owner goes through the whole picture and the whole sound: scale, colour, light, timing, loudness. Nobody else changes them meanwhile.
+8. **Waves** until the target is met.
+9. **Clean up** without changing anything visible: dead code, speed, size. Compare pictures before and after.
+10. **Gate 2** in `references/last-gate.md`, on the finished build. The one level from step 5 passes it too before the owner gets it.
+11. **The owner plays it.** What they say about feel and taste counts more than any score. Offer them to send a screen recording instead of a list: read numbers and stalls from it by script, look at the whole film, then trace the big faults to the code. Check their saved settings before you judge sound, speed or sizes from it.
 
 ## Lanes
 
@@ -34,7 +36,7 @@ Ask of every split: **can this part be judged as finished without the other part
 - Each works in its own copy of the project (a git worktree or folder). Shared files, names and events change only through the lead.
 - An engine editor that only one agent can control stays with one builder. The others write rules, tests and content as text.
 
-**Standing rules go into every brief.** Helpers don't know what the owner forbade, for example about commit messages, paid services or publishing. Repeat it word for word, and check the history after each merge.
+**Standing rules go into every brief.** Helpers don't know what the owner forbade, for example about commit messages, paid services or publishing. Repeat it word for word, and check the history after each merge. What the owner decides about how it plays goes into the same file on the day it is decided, with the reason.
 
 **A brief stands alone,** half a page: the goal in one sentence, the rules to fulfil by number, what it may change and what to leave alone, how to start and test it, the style sheet, the lessons that apply, what to report. A task is the right size when it is one thing the player can notice and one fresh agent finishes it.
 
@@ -72,6 +74,9 @@ Two lanes work well in a wave, split by what they touch: one for rules, controls
 - **Play the merged build, not the parts.** The worst faults come in with the last merge of a good wave. The person who merges plays the first half minute of every level by hand before anyone else sees it.
 - **When the judge finds what a check passed,** repair the check first, then the game.
 - **Fresh eyes:** every third wave, somebody who reads only the wish and the style sheet plays from zero.
+- **Nothing goes to the owner unreviewed.** Somebody who didn't build it goes through every picture and film first, beside the target. A pass means the craft is right. Whether it fits is the owner's choice, so ask that with a drawing before the work.
+- **Every wait has a limit.** A test that runs longer than planned is looked at. Say what is running, and say at once when work stops and why.
+- **The owner's computer stays usable.** One test game at a time, in the background, without taking mouse or focus, always under the same file name so that the firewall asks once. Check free disk space before each build, remove your own old builds and put changed settings back.
 - **No new features while polishing.** Ideas go on a list for the owner.
 - **The lead** plans, writes briefs, merges and plays. Whoever talks to the owner starts builders and judges, because helpers often can't start helpers.
 

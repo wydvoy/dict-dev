@@ -38,7 +38,7 @@ A word at the start, such as "fix" or "feature", decides it. A change that is ob
 
 Before you start, name your reading in one plain sentence: "I'm treating this as a new feature for your farm game." Ask which job is meant only when two readings would lead to completely different work.
 
-Read only the guide for this job. For a game, also read `references/games.md` and the one file in `references/engines/` that matches: `unreal.md`, `unity.md`, `godot.md` or `web.md`. If the game exists already, two sections are enough: "Where built games usually break" and "How an agent sees and controls it". If the request is about looks, characters or animation, also read `references/look-and-models.md` and the engine file's part on graphics. If it is about how the game controls, read `references/movement.md`. If someone asks how good a game is, read `references/judge.md`.
+Read only the guide for this job. For a game, also read `references/games.md` and the one file in `references/engines/` that matches: `unreal.md`, `unity.md`, `godot.md` or `web.md`. If the game exists already, two sections are enough: "Where built games usually break" and "How an agent sees and controls it". If the request is about looks, characters or animation, also read `references/look-and-models.md` and the engine file's part on graphics. If it has a character that moves, read `references/animation.md`: movement is animated on a full skeleton or starts from a recording, and code never makes a pose. If it is about how the game controls, read `references/movement.md`. If someone asks how good a game is, read `references/judge.md`.
 
 ## 3. Ask well, or not at all
 
@@ -66,7 +66,7 @@ The dictionary holds thousands of terms, and one right term saves a round of gue
 You talk to the person and own the result. Helpers cannot ask the person anything, so settle questions first.
 
 - **Whoever judges didn't build.** For a feature or a fix that is one builder and one player, and `references/play-and-repair.md` describes the loop.
-- **A whole game is a long run.** Read `references/orchestration.md` first: a target look, one finished minute, a strict judge, then lanes, then waves of improvement. Hours of work by agents are normal. An owner who has to find the faults is not.
+- **A whole game is a long run.** Read `references/orchestration.md` first: a target look, one finished minute, a strict judge, then waves on that one level until it is great and the owner has played it. Only then more levels. Hours of work by agents are normal. An owner who has to find the faults is not.
 - **Look-ups** that don't depend on each other can run at the same time, such as checking the engine version and reading a large codebase.
 - **Gates with proof.** For every whole game or product, copy `references/last-gate.md` into the project as `GATES.md` before you write code. Nothing is widened before its first gate is passed, and nothing is handed over before the second one. This holds above all when you work alone or nobody can answer.
 - **More builders** only after the first minute passed the judge, and only for parts that can be judged apart.

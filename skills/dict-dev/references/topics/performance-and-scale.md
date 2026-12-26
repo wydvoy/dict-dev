@@ -22,6 +22,9 @@
 - Spread heavy work over time, and make the spikes visible. People notice the worst frame, not the average one.
 - Plan for the sustained state: heat, full caches, fragmented memory, a database after three years.
 - Record what was traded for speed, so nobody undoes it by accident.
+- The first start chooses settings that fit the machine. The best preset is a choice, not the default.
+- Measure in a visible window in the foreground, without the screen's limit or at a higher resolution, because a limited run hides the real cost. Use fixed cameras in the heaviest scenes, switch off one thing at a time and repeat each run.
+- In play, limit the frame rate to what the screen shows. It evens out the frames and can halve the load.
 
 ## Same problem in other fields
 
