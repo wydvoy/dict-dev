@@ -56,10 +56,13 @@ Stop as soon as they say "just go". If nobody can answer, for example in an auto
 
 The dictionary holds thousands of terms, and one right term saves a round of guessing. "It should feel fair" is a wish. "100 ms coyote time" can be built and checked.
 
-1. **Translate first.** Searching for what the player says finds the wrong field: "farming plot" returns robotics charts. Name the systems behind the wish (inventory system, economy balance, day night cycle, save versioning), then search for those.
-2. **Set the field once, then search:** `python scripts/dictionary.py search "@game-development" "inventory system" "economy balance" "save versioning"`. One or two technical words each. `"@unreal"`, `"@unity"` and `"@godot"` limit it to one engine.
-3. **Browse what you did not think of.** For games this finds more than searching does: `python scripts/dictionary.py themes game-development`, then `terms game-feel level-design`.
-4. **Keep a term only if it sets a rule, a number or a technology.** Explain it in plain words where it first appears. Never list missing terms or offer to write them.
+1. **Ask which problem it is.** "It feels slow" can mean input lag, a long wind-up or a low top speed. If a wish fits several problems, name each with its term and the sign that tells them apart. Look for that sign in the project, take the likeliest, and say why.
+2. **Translate first.** Searching for what the player says finds the wrong field: "farming plot" returns robotics charts. Name the systems behind the wish (inventory system, economy balance, day night cycle, save versioning), then search for those.
+3. **Set the field once, then search:** `python scripts/dictionary.py search "@game-development" "inventory system" "economy balance" "save versioning"`. One or two technical words each. `"@unreal"`, `"@unity"` and `"@godot"` limit it to one engine.
+4. **Browse what you did not think of.** For games this finds more than searching does: `python scripts/dictionary.py themes game-development`, then `terms game-feel level-design`.
+5. **Look next door.** Name one or two other fields that solved the same shape of problem: a shop queue for a crowded server, a film cut for a camera change, stage lighting for a dark level. Take over what carries, and say where the comparison breaks.
+6. **Keep a term only if it sets a rule, a number or a technology,** and put first the ones that change most in what gets built. Explain each in plain words where it first appears. Never list missing terms or offer to write them.
+7. **Say the wish again with the right words,** in one or two sentences, next to their own. That is how they notice a wrong reading, and how they learn to ask for it next time.
 
 ## 5. Work with helpers
 

@@ -17,7 +17,8 @@ Before you build, say in one or two lines what you will build and what you assum
 - **Every state:** first use, nothing there, too many, interrupted, failed, and a save or data from before this feature.
 - **Feedback:** what they see and hear, also when something is refused.
 - **Seams:** everything it shares with the rest, such as input, camera, interface, saves, sound, pause and performance.
-- **What an expert would raise first** that they did not mention. Build it in if it belongs.
+- **What an expert would raise first** that they did not mention. Build it in if it belongs. Go deeper into this one feature, not wider.
+- **A choice you can try:** if two ways are open and an experiment can settle it, build both small, look, and keep the better one. Ask only about taste.
 
 **If the wish is about looks,** the rules stay as they are and the picture is the feature. Take a fixed set of pictures first: the start, the main action, a full scene, each kind of weather or time, on a phone and a computer. List the faults in them, repair the largest areas first (ground, trees, sky, light), and take the same set again. If an older plan for the project contradicts a look rule here, the owner's complaint decides.
 

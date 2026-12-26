@@ -82,4 +82,4 @@ Two lanes work well in a wave, split by what they touch: one for rules, controls
 
 **Without helpers** go through the same order alone, with the gate file, because the usual mistake is to build all levels in one go and judge none. Switch roles on purpose: finish building, start the product fresh, and judge from film strips and pictures only.
 
-Parts are built on the swarm, correct, feature, reflect and autopilot skills in pstack by Lauren Tan (`LICENSE-pstack`).
+Parts are built on the swarm, correct, feature, reflect and autopilot skills in pstack by Lauren Tan, and the search for expert words in `SKILL.md` and the four questions in `whole-product.md` on its reframe and sharpen skills (`LICENSE-pstack`).

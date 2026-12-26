@@ -37,6 +37,15 @@ For an app or tool, translate the list: who uses it in which moment, what replac
 
 Think here, so that the builder doesn't have to. For a large or risky product, also choose three to six sentences from `references/principles.md`. A normal game doesn't need that file.
 
+**Deeper, not bigger.** Before you add anything, answer four questions about the part that matters most, and build the answers into the prompt:
+
+1. What would a top professional do here that nobody asked for?
+2. What is the rawest material they would start from? A recording of real movement, footage of the real place, the real numbers of a sport, instead of someone's summary of it.
+3. Which exact methods and tools would they use?
+4. What shows that the result is right, other than the builder's or the owner's word? A measurement, a stranger who plays it, a comparison side by side with something good.
+
+**Try what can be tried.** If an experiment can settle a choice, such as two jump heights or two ways to draw water, the builder makes both small, looks at them, and recommends one from what it saw. Taste and direction stay with the owner.
+
 **Systems.** Name the three to five systems that together are the product, and take each one to the bottom: rules, starting values, every state (first use, empty, full, interrupted, failed, after a long break), and what the person sees and hears. If one area decides everything and `references/games.md` doesn't cover it deeply enough, read one or two files in `references/topics/`. For a game that is usually `visual-rendering.md`, `motivation-and-loops.md` or `interaction-feel.md`. `python scripts/dictionary.py topics` lists all.
 
 **Numbers.** Do the arithmetic for the central loop. If the game has prices or growth, write a short throwaway script that plays it twice, once wasting no time and once like a beginner who takes half as long again for everything and loses crops, lives or goods to every threat. Change the numbers until both runs fit the length you promise. Never hand over a target that your own simulation missed.
