@@ -47,7 +47,7 @@ export class World {
  * Direct: `wish` is a direction. Pointing: `go` and `queue` hold jobs. A direction always wins and drops the jobs at once.
  * A thing to act on is {id,x,z,ready}. `onAct(thing)` runs at the moment of contact.
  */
-export class Hero {
+export class PlayerCharacter {
   constructor(world, things, feel = FEEL) { Object.assign(this, { world, things, feel, x: 0, z: 0, vx: 0, vz: 0, yaw: 0, act: null, held: 0, tries: 0, jobs: [], path: null, stuck: 0, phase: 0, ev: [] }); this.onAct = () => { }; }
   get speed() { return Math.hypot(this.vx, this.vz); }
   walkTo(x, z) { this.jobs = [{ x, z }]; this.path = null; }

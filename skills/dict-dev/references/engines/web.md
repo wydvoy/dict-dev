@@ -20,7 +20,7 @@ Checked in December 2026. Look up the current package versions when you start, a
 - Ambient occlusion and a little bloom on computers, cheaper or none on phones.
 - Fog that matches the sky, a ground with variation and no visible edge.
 - Wind in the vertex shader, and instanced meshes for grass, crops and trees.
-- Models as compressed glTF from a named free library, or shaped by a script. Blender can do that without a window, as a program or as the Python package `bpy`, with real bevels and contact shading baked into vertex colours. That looks better than shapes made in the browser, so try it first. Never bare boxes and spheres.
+- Models as compressed glTF from a named free library, or shaped by a script. Blender can do that without a window, as a program or as the Python package `bpy`, with real bevels and contact shading baked into vertex colours. `assets/model_kit.py` is a start. That looks better than shapes made in the browser, so try it first. Never bare boxes and spheres.
 - Trees and bushes from many leaf clusters or leaf cards with their own shade and direction, not from a few smooth balls. Ground from several blended tones with clumps, bare patches and wheel tracks.
 
 ## Phones are half of "send it to my friends"
@@ -46,9 +46,11 @@ Build each part in the step that needs it. Saving, for example, comes after step
 
 ## How an agent sees and controls it
 
+- Models are looked at and measured before they reach the game: `scripts/model-sheet.py`.
 - `scripts/feel-check.cjs` measures the controls and the walk, and `scripts/film.mjs` records strips of frames.
 - Playwright with a headless Chromium. Press real keys and touches, and take pictures at 1440x900, 700x500 and 390x844. Panels overlap most often at the size in between.
 - In test mode only, offer `window.__game` with the state as text, a function that steps time, and a way to set the random seed.
 - Without a graphics card the frame rate means nothing. Count draw calls and triangles instead, and say that speed was not measured. After a change to the graphics, also compare the time per picture with the old version on the same machine. Leaves, grass and rain made of transparent cards cost pixels, which neither count shows.
+- For a fault inside the running page, Chrome DevTools for agents (`chrome-devtools-mcp`) shows network, memory and where the time goes.
 - Read the console after every run. One error means not done.
 - Play the finished build, not only the development server.

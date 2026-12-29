@@ -48,7 +48,7 @@ Think here, so that the builder doesn't have to. For a large or risky product, a
 
 **Systems.** Name the three to five systems that together are the product, and take each one to the bottom: rules, starting values, every state (first use, empty, full, interrupted, failed, after a long break), and what the person sees and hears. If one area decides everything and `references/games.md` doesn't cover it deeply enough, read one or two files in `references/topics/`. For a game that is usually `visual-rendering.md`, `motivation-and-loops.md` or `interaction-feel.md`. `python scripts/dictionary.py topics` lists all.
 
-**Numbers.** Do the arithmetic for the central loop. If the game has prices or growth, write a short throwaway script that plays it twice, once wasting no time and once like a beginner who takes half as long again for everything and loses crops, lives or goods to every threat. Change the numbers until both runs fit the length you promise. Never hand over a target that your own simulation missed.
+**Numbers.** Do the arithmetic for the central loop. If the game has prices, growth or anything that runs out (air, fuel, health, time), write a short throwaway script that plays it twice, once wasting no time and once like a beginner who takes half as long again for everything and loses crops, lives or goods to every threat. Change the numbers until both runs fit the length you promise. Never hand over a target that your own simulation missed.
 
 - When does the best moment happen first? For anything fun, within two minutes.
 - When does each reward arrive, minute by minute, from the start to the end? List them from the simulation. A gap of more than four or five minutes without anything new to buy, see or do needs something in it, also late in the game. If chance plays a part, run many seeds and take the worst.
@@ -60,11 +60,13 @@ Think here, so that the builder doesn't have to. For a large or risky product, a
 
 **Size.** The builder must be able to finish it at full quality. If it doesn't fit, cut whole systems and name them under "Leave out". Never keep a system and make its rules vaguer.
 
-**Technology.** Fix the engine and version. Read it from the project or the machine. If you can't, name a current one and tell the builder to check it first. An installed engine also needs its compiler, disk space and source control, so the builder checks those before anything else. Choose each technology for a reason that belongs to this product.
+**Technology.** Fix the engine or framework and its version. Read it from the project or the machine. If you can't, name a current one and tell the builder to check it first. An installed engine also needs its compiler, disk space and source control, so the builder checks those before anything else. Choose each technology for a reason that belongs to this product.
+
+**Tools, effort and who does what.** Go through `references/tool-plan.md`: what is really there, the best tool for each part, how much effort each part gets, who makes it, what is handed over, and the proof. It becomes the section "Tools and who does what". If the prompt will be built on another computer, what you see on this one says nothing. Then name the first choice, what to take if it is missing, and make checking the tools the first thing the builder does.
 
 ## 4. Write the prompt
 
-Save it as `<name>-prompt.md`. Use these headings, because the check looks for them. For something that isn't a game, "The game in short" becomes "In short". Write in the person's language, but keep headings and column names in English.
+Save it as `<name>-prompt.md`. Use these headings, because the check looks for them. For something that isn't a game, "The game in short" becomes "In short", "How it plays" becomes "How it works", and "Use the engine well" names what is used instead, such as "Use the browser well". Write in the person's language, but keep headings and column names in English.
 
 ```markdown
 # <Name>: <what it is in one line>
@@ -94,6 +96,12 @@ Save it as `<name>-prompt.md`. Use these headings, because the check looks for t
 ## Use the engine well
 <Each technology and the job it does here. What to avoid in this version. How the builder can run it, see it and control it alone.>
 
+## Tools and who does what
+<In two or three sentences: what to check and install first, what may cost money, what runs side by side, what is handed over in which form.>
+| Part | Tool | Effort | Made by | After | Proof |
+|---|---|---|---|---|---|
+| <what the person sees, hears or relies on> | <the exact tool and way, and what to take if it is missing> | <level and number of rounds> | <role> | <what must be finished before> | <what is looked at or measured> |
+
 ## Rules to check
 | # | Rule | Depends on | How to see it |
 |---|---|---|---|
@@ -114,15 +122,16 @@ Save it as `<name>-prompt.md`. Use these headings, because the check looks for t
 How to fill it:
 
 - **A game starts with the target look:** two or three moving pictures in different styles, and the owner picks one (`references/look-and-models.md`). Name the styles in the prompt.
-- **Then one finished minute and nothing else.** One small place, the hero, the main action, the camera and every way of controlling it, on every target device, at the quality of the finished game. The builder's own test access belongs here too. No menu, no shop, no save. A strict judge has to pass it before anything else is built.
+- **Then one finished minute and nothing else.** One small place, the player character, the main action, the camera and every way of controlling it, on every target device, at the quality of the finished game. The builder's own test access belongs here too. No menu, no shop, no save. A strict judge has to pass it before anything else is built.
 - **For an app** the same holds for its one central task.
-- **The gates.** Put the lines of `references/last-gate.md` that fit this product into the prompt: the first list as "Done when" of the first minute, the second as the last step. Without them builders widen first and test only what they thought of.
+- **The gates.** Put the lines of `references/last-gate.md` for a game, or `references/app-gate.md` for anything else, that fit this product into the prompt: the first list as "Done when" of the first minute, the second as the last step. Without them builders widen first and test only what they thought of.
+- **Tools and who does what:** one row for each part, normally eight to fifteen. The player model, its movement, the world, the light, the rules, the sound and the playing are never one row. The two or three parts that carry the game get the highest effort, and the table says so.
 - **Six steps are normal,** fewer for something tiny. Each ends in something the owner can try.
 - **Rules to check** covers every wish in the brief and every rule the game would break without. Ten to thirty rows. "Depends on" names the rows that must work first.
-- **Copy the working rules** from `references/orchestration.md` and `references/play-and-repair.md`, the controls from `references/movement.md` and the score table with its caps from `references/judge.md` into the prompt, in your own short words, because the builder does not have this skill. If the builder has it, name the files instead.
-- **Pictures before places and people.** For a game that has to look good, plan the drawings as a step of their own: key pictures of play, hero, places, important things, interface. The owner picks from them, and each pick becomes the target of its build. Code is split by job from the first day (rules, body, picture, interface, sound), because a game in one file can't be polished.
+- **The working rules.** Name the skill files for each step and don't copy them, because the person usually builds in the app you are in now. Only if they said that somebody or something else will build it, put the short version of `references/orchestration.md`, `references/play-and-repair.md`, the controls from `references/movement.md` and the score table from `references/judge.md` into a second file beside the prompt, `<name>-working-rules.md`, and let the prompt point to it. The prompt itself stays about this product.
+- **Pictures before places and people.** For a game that has to look good, plan the drawings as a step of their own: key pictures of play, player character, places, important things, interface. The owner picks from them, and each pick becomes the target of its build. Code is split by job from the first day (rules, body, picture, interface, sound), because a game in one file can't be polished.
 - **Waiting for the owner.** The prompt says both cases. If someone can answer, show step 1 and wait for their go, and do the same after later steps unless they said to keep going. If nobody can, go on alone, note the decisions, and stop with a finished smaller game rather than a broken bigger one.
-- **Length:** 2,000 to 3,500 words outside the tables for a full game, about 1,200 for a tiny one. The check prints the count. Cut what is said twice, never the numbers.
+- **Length:** 2,000 to 3,500 words outside the tables for a full game, about 1,200 for a tiny one. An app or tool needs 1,200 to 2,500. The check prints the count. Cut what is said twice, never the numbers.
 - **Style:** plain words, one idea per sentence, no praise words. Replace "smooth" with what the person would see. Mark a hard limit as "must", and everything else is a starting value the builder may tune.
 
 ## 5. Test the prompt
@@ -146,6 +155,7 @@ In the chat, short and in plain words:
 - the idea in one or two sentences, and where the file is
 - what you kept, changed and dropped from the reference, if there was one
 - what you added, naming the two to four expert terms that matter most and what each does for the player
+- what it will be made with, what has to be installed or paid, and which part gets the most effort
 - what you decided for them, and what is still a guess
 - what step 1 will be
 

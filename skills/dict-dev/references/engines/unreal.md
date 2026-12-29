@@ -21,7 +21,7 @@ Checked in December 2026, when 5.9 was current. Read the version from the `.upro
 | Upscaling | TSR | |
 | Saving | SaveGame object with a version number, saved asynchronously | Save data, never references to actors |
 | Big worlds | World Partition | Not for one small map |
-| Models | Fab, with the licence written down | |
+| Models | Own ones from Blender by script (`references/modeling.md`). Fab for background and materials, with the licence written down | Export as FBX or glTF in metres, and check scale and front after the first import |
 
 ## Before the first step
 
@@ -31,9 +31,15 @@ Check that the engine, Visual Studio with the C++ game tools, Git with LFS and e
 
 - Build and test from the command line: UnrealBuildTool, the automation test framework with `-ExecCmds="Automation RunTests ..."`, and a packaged build with RunUAT `BuildCookRun`.
 - Editor Python and commandlets create and change assets that can't be edited as text.
-- The official MCP plugin lets an agent work in the editor. It is experimental, so save to source control before large changes. Only one agent controls the editor at a time.
+- The official Unreal MCP plugin (experimental, documented for 5.9) lets an agent work in the open editor: actors, Blueprints, materials, Niagara, Sequencer, PCG, tests. Turn on "All Toolsets" as well and restart, then let the editor write the settings file for your agent. Calls run one after the other, and long ones can hit your app's time limit, so start long builds from the command line. Save to source control before large changes. Only one agent controls the editor at a time.
 - Rules that live in plain C++ classes can be tested without opening a map.
 - If the builder can't open the editor or take pictures, it must say so at the start. The owner then has to look, step by step.
+
+## Moving vehicles and playing together
+
+- **Walking inside something that moves** (ship, train, submarine) is the riskiest part of such a game, so build it first, with a grey box and a second player on a slow connection. Two ways: the character stands on the moving hull, which its movement component supports, or the inside stands still and the outside world moves past the windows. The second is steadier when nobody goes outside.
+- **Friends joining over the internet** needs an online service: Epic's free one with a developer account, or Steam with its own app number for release. A direct address is enough on one home network. Try the whole way with two computers in two homes early.
+- One player's computer decides, the others show it at once and correct softly. Test with 150 ms delay and lost packets through the engine's network emulation.
 
 ## Traps
 

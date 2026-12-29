@@ -16,6 +16,7 @@ Before you build, say in one or two lines what you will build and what you assum
 - **Rules and numbers,** exact enough to code. If it touches the economy or the difficulty, do the arithmetic against what exists.
 - **Every state:** first use, nothing there, too many, interrupted, failed, and a save or data from before this feature.
 - **Feedback:** what they see and hear, also when something is refused.
+- **Tools:** for each part the feature needs (a model, a clip, a sound, a screen, rules), the tool that makes it best here, what the project already uses first. A larger feature gets a short table from `references/tool-plan.md`, with effort and proof for each part.
 - **Seams:** everything it shares with the rest, such as input, camera, interface, saves, sound, pause and performance.
 - **What an expert would raise first** that they did not mention. Build it in if it belongs. Go deeper into this one feature, not wider.
 - **A choice you can try:** if two ways are open and an experiment can settle it, build both small, look, and keep the better one. Ask only about taste.

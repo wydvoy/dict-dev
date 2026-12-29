@@ -25,6 +25,7 @@ Checked in December 2026, when 4.7 was current. Read the version from `project.g
 
 - Scenes, resources and scripts are text, so an agent can write and compare them.
 - Run rules with `godot --headless --script`, and check the project with `--headless --import` first.
+- There is no official MCP server. Several from the community can run the game, press input and take pictures. Text files and the command line do most of it without one, so add one only for something that is missing, and look at who makes it and what it may do.
 - Pictures need a real or virtual display. `--write-movie` records frames at a fixed rate.
 - A test scene can press input actions with `Input.parse_input_event`.
 - Export with `godot --headless --export-release "<preset>" <file>`. The export templates must match the version.

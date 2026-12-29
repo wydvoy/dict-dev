@@ -17,7 +17,7 @@ Good movement comes from clips with real weight in them, and from a system that 
   |---|---|
   | Carnegie Mellon motion library, as BVH in `una-dinosauria/cmu-mocap` on GitHub | Any engine, free, also in games that are sold. Its walks and runs need cleaning, and it is large, so download single files |
   | Epic's Game Animation Sample on Fab, over 500 clips | Only in Unreal. The best choice there for walking, running, jumping and climbing |
-  | Packs by Quaternius and KayKit (CC0) | Any engine. Made by hand, short and stylised, good for small cartoon heroes |
+  | Packs by Quaternius and KayKit (CC0) | Any engine. Made by hand, short and stylised, good for small cartoon characters |
   Read the licence of the copy you download.
 - **Animated, for everything a recording doesn't have:** animals, creatures, machines with limbs, and special moves such as a glide, a dive or a very fast roll.
   1. Finish the whole skeleton first (section 3), with controls for feet, hands, hips and head, and test it in the widest poses.
@@ -39,16 +39,17 @@ Good movement comes from clips with real weight in them, and from a system that 
 1. **States:** stand, start, run, stop, turn, jump, rise, fall, land, plus what this game adds, such as swing, climb or roll. Write down which may follow which.
 2. **Every change carries on from the present pose and its speed** (in the dictionary: inertialization. Unreal has it built in, elsewhere fade the difference to the new clip out over 0.1 to 0.3 seconds). Nothing snaps, and nothing goes back to a neutral pose first.
 3. **Running blends by speed and direction,** with own clips for sideways and backwards. All clips in a blend share the same step phase.
-4. **Read stride length and number of steps from the clip itself.** Playback speed is ground speed divided by the clip's own speed, between 0.8 and 1.3. Outside that, change the clip. A hero that is faster than any person needs a longer stride instead: shorten only the time on the ground, and move the standing foot back at exactly ground speed, also just before it lands and just after it leaves.
+4. **Read stride length and number of steps from the clip itself.** Playback speed is ground speed divided by the clip's own speed, between 0.8 and 1.3. Outside that, change the clip. A player character that is faster than any person needs a longer stride instead: shorten only the time on the ground, and move the standing foot back at exactly ground speed, also just before it lands and just after it leaves.
 5. **Layers on top:** aiming and holding work on the upper body while the legs go on. Then feet and hands are adjusted to the world, last of all cloth.
 6. **The drawn body follows, the controls lead.** Controls and collision react at once. The head looks first, the body leans, clothes swing after. `assets/turn.js` shows it.
-7. **Whatever appears on the body is held by the body.** A parachute hangs from two hands and snaps open, a tool leaves a holster. Nothing pops up beside the hero.
+7. **Whatever appears on the body is held by the body.** A parachute hangs from two hands and snaps open, a tool leaves a holster. Nothing pops up beside the player character.
 8. **Moves against the world run by distance, not by time.** A climb or a vault takes its frame from how far the hands are from the edge, so it fits walls of every height.
 9. **A move that ends has a short leaving clip** laid over the next movement. If it can be cut short, limit how fast the next stage may come in.
 10. **Being hit moves the whole body** in the direction of the hit, with head and limbs whipping after.
 
 ## 3. A skeleton that can do it
 
+- Animals and creatures have what their body has: a tail of 6 to 10 joints, ears, toes, a jaw, wings with groups of feathers.
 - Every finger has its own bones, with the first joint at the knuckle and the last inside the fingertip, fitted to each character's own hand.
 - A twist bone in the lower arm keeps wrists round. A hard glove or bracelet follows one bone only.
 - Long coats, capes and aprons get their own chains: about 8 chains of 3 joints for a coat, 5 of 4 for a cape. Something moves cloth once, either bones or the material, never both.
@@ -59,13 +60,13 @@ Good movement comes from clips with real weight in them, and from a system that 
 
 - When size matters, convert the clips once, outside the game, into a small format of your own: hip, spine, head, arms, and the feet relative to the ground. A run, a leap and a landing fit into some ten kilobytes.
 - Keep the feet of the clip exactly where the clip has them: correct the legs toward the recorded foot, for the ball of the foot and not the ankle, two or three times, because a real skeleton is never quite straight.
-- Judge at the player's distance and angle. Twist and sway of a real recording disappear when the hero is small, so make them up to twice as strong.
+- Judge at the player's distance and angle. Twist and sway of a real recording disappear when the player character is small, so make them up to twice as strong.
 - A very short, very fast move, such as a roll in under half a second, needs its own clip, keyed for that length with a clear, compact shape. Speeding up a long recording blurs it.
 - glTF carries the skeleton and its clips from Blender into the game, and three.js plays and blends them with AnimationMixer.
 
 ## 5. Look before you show it
 
-Build a small viewer first. It plays one clip without any adjustment, from the side, from behind and at the player's distance. For each clip, print the fastest joint turn per picture and how far a planted foot slides: the highest numbers show where it snaps. When a clip makes the body reach wider or higher, also update the camera, the collision and everything else that knows the body's size.
+Look at each clip alone first, without any adjustment: `scripts/model-sheet.py model.glb --clip Run` films it from the side and the front, and in the game a small viewer shows it from behind and at the player's distance. For each clip, print the fastest joint turn per picture and how far a planted foot slides: the highest numbers show where it snaps. When a clip makes the body reach wider or higher, also update the camera, the collision and everything else that knows the body's size.
 
 Film every clip and every change between two states at play distance and close up, and go through the frames: sliding feet, reversed steps, knees, hands in the body, stiff shoulders, a jump at the loop, cloth against legs. In a browser game also run `node scripts/feel-check.cjs <folder> walk`. Then see it in the real game with everything on top: carrying, aiming, turning, landing. In an online game look at **another** player's character as well, because its movement arrives over the network, and measure the cost with a full round.
 

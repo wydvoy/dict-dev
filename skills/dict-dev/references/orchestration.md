@@ -6,10 +6,11 @@ The evidence behind it: agents that play and repair over many rounds beat one lo
 
 ## The order
 
-1. **The target look.** Two or three moving pictures of the same moment in clearly different styles, one agent each, made in the real engine with its own models. `references/look-and-models.md` says how. The owner picks one. If nobody can answer, take the one with the best hero and the clearest play view, and note it. Its style sheet binds everybody from now on.
-2. **One finished minute.** One builder makes one place, one hero, the main action and every way of controlling it, on computer and phone, at the quality of the finished game. No menu, no shop, no second level. Not "a prototype we'll polish later". Hero, movement and hands come from the start with real clips, animated on a full skeleton or started from recordings, and real grips (`references/animation.md`), because they are the slowest to change later. Code never makes a pose.
-3. **The gate.** Go through gate 1 in `references/last-gate.md` with proof. Then a fresh judge plays it with `references/judge.md`. While a stop is open, or controls, movement or hero are below 7, nothing else is built. More of a weak thing is a bigger weak thing.
-4. **Make it great while it is still small.** Passing the gate means "good enough to work on", not "good". Keep to this one level of 60 to 120 seconds, with a start, a peak and an end, and run waves on it alone until a fresh judge would start it again without being asked and prefers it to the best comparable game you can show them. All the time that would have gone into more levels goes here: into the hero, the main action, the one surprise, the picture and the sound.
+0. **The plan.** `references/tool-plan.md`: tools tried out, one tool for each part, effort, owner, order, proof. It lies in the project as `PLAN.md` before anybody builds, and the lead keeps it true.
+1. **The target look.** Two or three moving pictures of the same moment in clearly different styles, one agent each, made in the real engine with its own models. `references/look-and-models.md` says how. The owner picks one. If nobody can answer, take the one with the best player model and the clearest play view, and note it. Its style sheet binds everybody from now on.
+2. **One finished minute.** One builder makes one place, one player character, the main action and every way of controlling it, on computer and phone, at the quality of the finished game. No menu, no shop, no second level. Not "a prototype we'll polish later". Player model, movement and hands come from the start with real clips, animated on a full skeleton or started from recordings, and real grips (`references/animation.md`), because they are the slowest to change later. Code never makes a pose.
+3. **The gate.** Go through gate 1 in `references/last-gate.md` (`app-gate.md` for anything that isn't a game) with proof. Then a fresh judge plays it with `references/judge.md`. While a stop is open, or controls, movement or player model are below 7, nothing else is built. More of a weak thing is a bigger weak thing.
+4. **Make it great while it is still small.** Passing the gate means "good enough to work on", not "good". Keep to this one level of 60 to 120 seconds, with a start, a peak and an end, and run waves on it alone until a fresh judge would start it again without being asked and prefers it to the best comparable game you can show them. All the time that would have gone into more levels goes here: into the player character, the main action, the one surprise, the picture and the sound.
 5. **The owner plays that one level.** Do this before anything is added, however good it seems to you. Send it with one question: "Would you play this again, and what bothers you most?" Their answer changes the level first. If nobody can answer, deliver the one great level and say that the rest waits for them. Five middling levels get a shrug, one great one gets a wish list.
 6. **Lanes.** Only now split the work, as described below.
 7. **One game again.** One owner goes through the whole picture and the whole sound: scale, colour, light, timing, loudness. Nobody else changes them meanwhile.
@@ -24,21 +25,22 @@ Ask of every split: **can this part be judged as finished without the other part
 
 | Lane | Contains | Side by side? |
 |---|---|---|
-| Body | Hero, animation, movement, camera, all controls | One owner, never split |
+| Body | Player character, animation, movement, camera, all controls | One owner, never split |
 | Picture | Light, sky, fog, weather, water, colours, shared materials | One owner, never split |
 | Objects | Buildings, props, vehicles, creatures, made to the style sheet | Yes, once one object is approved inside the game |
 | Rules | Goals, dangers, prices, pacing, saving | Yes, it runs without a picture |
 | Sound | Effects, music, volume | Yes, it reacts to named events |
 | Screens | Menus, hints, first minute, phone layout | After the controls are settled |
 
-- For an app, the same question gives other lanes: data and rules, one screen flow each, and one owner for the look of everything.
+- For everything that isn't a game, the same question gives other lanes. The file in `references/platforms/` names them. The order above stays the same: the look picked from moving drafts, one real task finished from start to end, a strict judge, the owner, and only then more screens.
+- Where the app lets you, each role gets its own file with model and effort (`references/tool-plan.md`, section 3), so that a helper for renaming doesn't think like one for the player model, and the other way round.
 - Two or three builders at once. More than you can review is too many, and on a small machine they slow each other down.
 - Each works in its own copy of the project (a git worktree or folder). Shared files, names and events change only through the lead.
 - An engine editor that only one agent can control stays with one builder. The others write rules, tests and content as text.
 
 **Standing rules go into every brief.** Helpers don't know what the owner forbade, for example about commit messages, paid services or publishing. Repeat it word for word, and check the history after each merge. What the owner decides about how it plays goes into the same file on the day it is decided, with the reason.
 
-**A brief stands alone,** half a page: the goal in one sentence, the rules to fulfil by number, what it may change and what to leave alone, how to start and test it, the style sheet, the lessons that apply, what to report. A task is the right size when it is one thing the player can notice and one fresh agent finishes it.
+**A brief stands alone,** half a page: the goal in one sentence, the rules to fulfil by number, what it may change and what to leave alone, how to start and test it, the style sheet, the lessons that apply, what to report. It also names the tool, the effort, the files of this skill to read, and the two or three expert terms that set a rule for this part. A task is the right size when it is one thing the player can notice and one fresh agent finishes it.
 
 **Many similar things** (creatures, levels, props): make one completely, have it judged in the game, write down the recipe with a check, then make the rest.
 

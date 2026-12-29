@@ -12,9 +12,9 @@ const HELP = `node film.mjs <url> <out.png> [options]
   --warmup 10             steps (or frames) before the first picture
   --frames 12             number of pictures
   --every 50              milliseconds between pictures when time runs by itself
-  --scale 1               2 draws the crop with double the detail, for a small hero
+  --scale 1               2 draws the crop with double the detail, for a small player character
   --size 1280x720         window, add "@touch" for a phone
-  --crop x,y,w,h          part of the window to keep, for example around the hero
+  --crop x,y,w,h          part of the window to keep, for example around the player character
   --columns 6             pictures in a row
   --frame                 show the game inside a frame of another page, as game sites do
   --wait 3000             milliseconds to load

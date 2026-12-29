@@ -106,17 +106,30 @@ STEPS = """
 |---|---|---|
 | 1. Touch | one field | harvesting works ten times in a row |
 """
+PLAN = """
+| Part | Tool | Effort | Made by | After | Proof |
+|---|---|---|---|---|---|
+| Farmer | Blender by script | xhigh, 8 rounds | Modeler | - | model sheet |
+| Prices | plain code | high | Rules | - | 1,000 seasons |
+| Sounds | ffmpeg | medium | Sound | Prices | loudness |
+"""
 
 
 def page(kind):
     text = "\n".join(f"## {names[0]}\ntext" for names in d.SECTIONS[kind])
     return text.replace("## Rules to check\ntext", "## Rules to check\n" + RULES).replace(
+        "## Tools and who does what\ntext", "## Tools and who does what\n" + PLAN).replace(
         "## Build it in steps\ntext", "## Build it in six steps\n" + STEPS)
 
 
 good = page("product")
 assert "No problems found" in problems(good), problems(good)
-assert "1 steps, 2 rules" in problems(good)
+assert "1 steps, 2 rules, 3 parts" in problems(good)
+assert "'Tools and who does what' has no table" in problems(good.replace(PLAN, "text"))
+assert "nothing under 'proof'" in problems(good.replace("| loudness |", "| - |"))
+MORE = "".join(f"| Prop {n} | Blender | xhigh | Modeler | - | sheet |\n" for n in range(4))
+assert "5 of 7 parts have the highest effort" in problems(good.replace(PLAN, PLAN + MORE))
+assert "every part has the same effort" in problems(good.replace("xhigh, 8 rounds", "high").replace("| medium |", "| high |"))
 assert "No problems found" in problems(good.replace("The game in short", "In short").replace("How it plays", "How it works"))
 assert "No problems found" in problems(good.replace("Use the engine well", "Use the browser well"))
 assert "missing section: ## What matters most" in problems(good.replace("## What matters most", "## Aims"))

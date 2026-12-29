@@ -27,7 +27,7 @@ Checked in December 2026 against Unity 6. Read the version from `ProjectSettings
 - A build script called with `-executeMethod`.
 - Scenes and prefabs are text, but editing them by hand breaks references. Create them with an editor script.
 - Screenshots come from a play mode test, not with `-nographics`.
-- Unity's own MCP server was in open beta when last checked. Don't assume it can press play or take pictures.
+- Unity's own MCP server is in open beta. It needs Unity 6, the AI Assistant package, a project connected to Unity Cloud, and a trial or subscription, so ask the owner first. It reads and changes scenes, objects and scripts and reads the console. Try whether it can press play or take pictures before you plan with it.
 
 ## Traps
 

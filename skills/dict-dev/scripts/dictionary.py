@@ -42,7 +42,7 @@ STEPS = ["Build it in steps", r"Build it in .*?steps?"]
 SECTIONS = {
     "product": [
         SHORT, ["What matters most"], ["How it plays", "How it works"], ["How it should feel"],
-        ["How it should look"], ["Use the engine well", r"Use .+ well"], ["Rules to check"], STEPS, ["Leave out"],
+        ["How it should look"], ["Use the engine well", r"Use .+ well"], ["Tools and who does what"], ["Rules to check"], STEPS, ["Leave out"],
     ],
     "feature": [
         ["In plain words"], ["What exists"], ["What matters most"], ["How it works"], ["Rules to check"], STEPS, ["Leave out"],
@@ -258,7 +258,7 @@ def check_table(text, heading, columns):
     faults = [f"'{heading}': row '{r[0]}' has {len(r)} cells instead of {len(head)}" for r in rows[1:] if len(r) != len(head)]
     found = [dict(zip(head, r)) for r in rows[1:] if len(r) == len(head)]
     for row in found:
-        empty = [c for c in columns if c != "depends on" and row[c].lower() in EMPTY]
+        empty = [c for c in columns if c not in ("depends on", "after") and row[c].lower() in EMPTY]
         faults += [f"'{heading}': row '{row[columns[0]] or '?'}' has nothing under '{c}'" for c in empty]
     return found, faults if found or faults else [f"the table under '{heading}' is empty"]
 
@@ -289,6 +289,15 @@ def check(path, kind="product"):
         steps, faults = check_table(text, r"Build it in .*?steps?", ["step", "build", "done when"])
         problems += [f.replace(r"Build it in .*?steps?", "Build it in steps") for f in faults]
         counts = [f"{len(steps)} steps", f"{len(rules)} rules"]
+        if kind == "product":
+            parts, faults = check_table(text, "Tools and who does what", ["part", "tool", "effort", "made by", "after", "proof"])
+            problems += faults
+            if len(parts) > 2 and len({row["effort"].lower() for row in parts}) == 1:
+                problems.append("'Tools and who does what': every part has the same effort, so nothing was decided")
+            top = sum(bool(re.match(r"xhigh|max|ultra|highest", row["effort"], flags=re.I)) for row in parts)
+            if len(parts) > 5 and top > len(parts) / 2:
+                problems.append(f"'Tools and who does what': {top} of {len(parts)} parts have the highest effort, a third is plenty")
+            counts.append(f"{len(parts)} parts")
     else:
         suspects, faults = check_table(text, "Suspects", ["suspect", "true if", "ruled out if"])
         problems += faults
